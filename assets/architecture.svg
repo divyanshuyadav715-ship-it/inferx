@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="100%" role="img" aria-label="InferX Asynchronous AI Inference Architecture">
+  <!-- Outer Card -->
+  <rect x="8" y="8" width="944" height="464" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="42" fill="#f0f6fc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">InferX — Asynchronous AI Inference Architecture</text>
+  <text x="32" y="64" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">FastAPI Async Gateway  •  Redis Streams, Pub/Sub &amp; Hash  •  PyTorch Dynamic Batching (16 reqs / 10ms)</text>
+
+  <!-- Column 1: Client / Locust -->
+  <rect x="28" y="175" width="155" height="122" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="105.5" y="208" text-anchor="middle" fill="#58a6ff" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Client / Locust</text>
+  <line x1="44" y1="220" x2="167" y2="220" stroke="#30363d" stroke-width="1"/>
+  <text x="105.5" y="242" text-anchor="middle" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">1,000 Concurrent</text>
+  <text x="105.5" y="259" text-anchor="middle" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">Users (309 RPS)</text>
+  <text x="105.5" y="281" text-anchor="middle" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">POST /api/predict</text>
+
+  <!-- Column 2: FastAPI Gateway -->
+  <rect x="245" y="145" width="205" height="182" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="347.5" y="176" text-anchor="middle" fill="#3fb950" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">FastAPI Async Gateway</text>
+  <line x1="262" y1="189" x2="433" y2="189" stroke="#30363d" stroke-width="1"/>
+  <text x="263" y="212" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">1. Assign UUID (req_id)</text>
+  <text x="263" y="234" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">2. Register asyncio.Future</text>
+  <text x="263" y="256" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">3. XADD to Redis Stream</text>
+  <text x="263" y="278" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">4. Await Pub/Sub (30s TTL)</text>
+  <text x="263" y="300" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">5. HGET result &amp; cleanup</text>
+
+  <!-- Column 3: Redis Broker -->
+  <rect x="512" y="96" width="190" height="278" rx="12" fill="#161b22" stroke="#f85149" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="607" y="122" text-anchor="middle" fill="#ff7b72" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Redis 7 (In-Memory)</text>
+
+  <!-- Redis Stream Box -->
+  <rect x="528" y="138" width="158" height="66" rx="8" fill="#1c1317" stroke="#f85149" stroke-width="1.2"/>
+  <text x="607" y="159" text-anchor="middle" fill="#ffa198" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Redis Stream</text>
+  <text x="607" y="177" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">inferx_tasks</text>
+  <text x="607" y="194" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Group: inferx_group</text>
+
+  <!-- Redis Pub/Sub Box -->
+  <rect x="528" y="218" width="158" height="64" rx="8" fill="#1c1610" stroke="#d29922" stroke-width="1.2"/>
+  <text x="607" y="239" text-anchor="middle" fill="#e3b341" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Redis Pub/Sub</text>
+  <text x="607" y="257" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">channel:&lt;req_id&gt;</text>
+  <text x="607" y="273" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Zero-polling wakeup</text>
+
+  <!-- Redis Hash Box -->
+  <rect x="528" y="296" width="158" height="64" rx="8" fill="#181424" stroke="#a371f7" stroke-width="1.2"/>
+  <text x="607" y="317" text-anchor="middle" fill="#d2a8ff" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Redis Hash</text>
+  <text x="607" y="335" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">result:&lt;req_id&gt;</text>
+  <text x="607" y="351" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="10.5">JSON output (60s TTL)</text>
+
+  <!-- Column 4: PyTorch ML Workers -->
+  <rect x="762" y="96" width="170" height="278" rx="12" fill="#161b22" stroke="#f0883e" stroke-width="1.5"/>
+  <text x="847" y="122" text-anchor="middle" fill="#ffa657" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">PyTorch Workers (x3)</text>
+
+  <!-- Worker Stage 1: Dynamic Batching -->
+  <rect x="776" y="138" width="142" height="66" rx="8" fill="#1f1712" stroke="#f0883e" stroke-width="1.2"/>
+  <text x="847" y="159" text-anchor="middle" fill="#ffa657" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Dynamic Batching</text>
+  <text x="847" y="177" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">XREADGROUP</text>
+  <text x="847" y="194" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Max 16 reqs | 10ms</text>
+
+  <!-- Worker Stage 2: ResNet50 -->
+  <rect x="776" y="218" width="142" height="64" rx="8" fill="#1f1712" stroke="#f0883e" stroke-width="1.2"/>
+  <text x="847" y="239" text-anchor="middle" fill="#ffa657" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">ResNet50 Engine</text>
+  <text x="847" y="257" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">torch.stack([B,3,224,224])</text>
+  <text x="847" y="273" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Parallel GPU/CPU pass</text>
+
+  <!-- Worker Stage 3: Pipeline + Janitor -->
+  <rect x="776" y="296" width="142" height="64" rx="8" fill="#121d16" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="847" y="317" text-anchor="middle" fill="#7ee787" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Atomic Pipeline</text>
+  <text x="847" y="335" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">HSET + PUBLISH + XACK</text>
+  <text x="847" y="351" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="10">Janitor: XAUTOCLAIM</text>
+
+  <!-- Internal Worker Vertical Arrows -->
+  <line x1="847" y1="204" x2="847" y2="213" stroke="#ffa657" stroke-width="1.5"/>
+  <polygon points="843,212 851,212 847,218" fill="#ffa657"/>
+  <line x1="847" y1="282" x2="847" y2="291" stroke="#ffa657" stroke-width="1.5"/>
+  <polygon points="843,290 851,290 847,296" fill="#ffa657"/>
+
+  <!-- Arrow 1: Client -> Gateway (POST JSON) -->
+  <line x1="183" y1="214" x2="238" y2="214" stroke="#58a6ff" stroke-width="2"/>
+  <polygon points="237,209 245,214 237,219" fill="#58a6ff"/>
+  <text x="214" y="205" text-anchor="middle" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">POST</text>
+
+  <!-- Arrow 2: Gateway -> Client (200 OK) -->
+  <line x1="245" y1="262" x2="190" y2="262" stroke="#3fb950" stroke-width="2"/>
+  <polygon points="191,257 183,262 191,267" fill="#3fb950"/>
+  <text x="214" y="278" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">200 OK</text>
+
+  <!-- Arrow 3: Gateway -> Redis Stream (XADD) -->
+  <line x1="450" y1="171" x2="521" y2="171" stroke="#ff7b72" stroke-width="2"/>
+  <polygon points="520,166 528,171 520,176" fill="#ff7b72"/>
+  <text x="489" y="162" text-anchor="middle" fill="#ffa198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">XADD</text>
+
+  <!-- Arrow 4: Redis Pub/Sub -> Gateway (Wakeup) -->
+  <line x1="528" y1="250" x2="457" y2="250" stroke="#e3b341" stroke-width="2" stroke-dasharray="4,3"/>
+  <polygon points="458,245 450,250 458,255" fill="#e3b341"/>
+  <text x="489" y="241" text-anchor="middle" fill="#e3b341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">WAKEUP</text>
+
+  <!-- Arrow 5: Redis Hash -> Gateway (HGET) -->
+  <line x1="528" y1="312" x2="457" y2="312" stroke="#a371f7" stroke-width="2"/>
+  <polygon points="458,307 450,312 458,317" fill="#a371f7"/>
+  <text x="489" y="328" text-anchor="middle" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">HGET</text>
+
+  <!-- Arrow 6: Redis Stream -> Workers (XREADGROUP) -->
+  <line x1="686" y1="171" x2="769" y2="171" stroke="#ffa657" stroke-width="2"/>
+  <polygon points="768,166 776,171 768,176" fill="#ffa657"/>
+  <text x="731" y="162" text-anchor="middle" fill="#ffa657" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">XREADGROUP</text>
+
+  <!-- Arrow 7: Workers Pipeline -> Redis Pub/Sub (PUBLISH) -->
+  <polyline points="776,315 731,315 731,250 693,250" fill="none" stroke="#e3b341" stroke-width="2" stroke-dasharray="4,3"/>
+  <polygon points="694,245 686,250 694,255" fill="#e3b341"/>
+  <text x="731" y="241" text-anchor="middle" fill="#e3b341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">PUBLISH</text>
+
+  <!-- Arrow 8: Workers Pipeline -> Redis Hash (HSET) -->
+  <line x1="776" y1="336" x2="693" y2="336" stroke="#a371f7" stroke-width="2"/>
+  <polygon points="694,331 686,336 694,341" fill="#a371f7"/>
+  <text x="731" y="352" text-anchor="middle" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">HSET</text>
+
+  <!-- Bottom Metrics & Fault Tolerance Bar -->
+  <rect x="28" y="398" width="904" height="54" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="141" y="421" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">THROUGHPUT (LOCUST)</text>
+  <text x="141" y="439" text-anchor="middle" fill="#79c0ff" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">309 RPS (1,000 Users)</text>
+
+  <line x1="254" y1="409" x2="254" y2="441" stroke="#30363d" stroke-width="1"/>
+  <text x="367" y="421" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">TAIL LATENCY</text>
+  <text x="367" y="439" text-anchor="middle" fill="#7ee787" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">p95 = 185 ms</text>
+
+  <line x1="480" y1="409" x2="480" y2="441" stroke="#30363d" stroke-width="1"/>
+  <text x="593" y="421" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">RELIABILITY</text>
+  <text x="593" y="439" text-anchor="middle" fill="#7ee787" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">0.00% Failure Rate</text>
+
+  <line x1="706" y1="409" x2="706" y2="441" stroke="#30363d" stroke-width="1"/>
+  <text x="819" y="421" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">FAULT TOLERANCE</text>
+  <text x="819" y="439" text-anchor="middle" fill="#ffa657" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">XACK + XAUTOCLAIM</text>
+</svg>

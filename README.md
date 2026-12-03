@@ -19,28 +19,13 @@
 
 ## 🏗️ Architecture Flow
 
-```mermaid
-graph TD
-    Client((Client)) -->|POST JSON| Gateway[FastAPI Async Gateway]
-    Gateway -->|XADD Push| RedisStream[(Redis Stream: inferx_tasks)]
-    
-    subgraph PyTorch ML Workers
-        Worker1[Worker 1]
-        Worker2[Worker 2]
-        Worker3[Worker 3]
-    end
-    
-    RedisStream -->|XREADGROUP Pull| Worker1
-    RedisStream -->|XREADGROUP Pull| Worker2
-    RedisStream -->|XREADGROUP Pull| Worker3
-    
-    Worker1 -.->|HSET Result & PUBLISH| RedisPubSub((Redis Pub/Sub))
-    Worker2 -.->|HSET Result & PUBLISH| RedisPubSub
-    Worker3 -.->|HSET Result & PUBLISH| RedisPubSub
-    
-    RedisPubSub -.->|Wake up Gateway| Gateway
-    Gateway -->|HTTP 200 OK| Client
-```
+![InferX Architecture Flow](assets/architecture.svg)
+
+1. **Client → FastAPI Gateway:** Receives `POST /api/predict`, assigns a `req_id` (`UUID`), registers an `asyncio.Future`, and pushes the task to Redis Stream (`XADD`).
+2. **Redis Stream (`inferx_tasks`):** Buffers incoming traffic spikes and distributes tasks across workers via a Consumer Group (`inferx_group`).
+3. **PyTorch Workers (`XREADGROUP`):** Pull batches of up to **16 requests** within a **10ms** window, stack tensors into a single `[B, 3, 224, 224]` block, and run **ResNet50** inference in parallel.
+4. **Atomic Result & Wakeup:** Workers store output in a Redis Hash (`HSET result:<req_id>`), notify the gateway via Pub/Sub (`PUBLISH channel:<req_id>`), and acknowledge completion (`XACK`).
+5. **Fault Tolerance:** A background Janitor loop (`XAUTOCLAIM`) reclaims stalled tasks after 60s if any worker crashes mid-batch.
 
 ---
 
