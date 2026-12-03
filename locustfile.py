@@ -16,7 +16,7 @@ class InferenceUser(HttpUser):
         }
         headers = {'Content-Type': 'application/json'}
         
-        # Post the request to the Spring Boot Gateway
+        # Post the request to the FastAPI Gateway
         with self.client.post("/api/predict", data=json.dumps(payload), headers=headers, catch_response=True) as response:
             if response.status_code == 200:
                 response.success()

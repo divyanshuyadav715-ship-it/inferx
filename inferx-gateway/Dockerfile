@@ -1,23 +1,22 @@
-# Stage 1: Build
-FROM maven:3.9.6-eclipse-temurin-22 AS builder
-WORKDIR /app
-COPY pom.xml .
-# Download dependencies (go-offline) to cache them
-RUN mvn dependency:go-offline -B
-# Copy source code and build the application
-COPY src ./src
-RUN mvn clean package -DskipTests
+# Use a slim Python base image to minimize footprint
+FROM python:3.10-slim
 
-# Stage 2: Runtime
-FROM eclipse-temurin:22-jre-alpine
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
 WORKDIR /app
 
 # Create a non-root user for security best practices
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+RUN useradd -m appuser
+
+# Copy requirements first to leverage Docker layer caching
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the gateway source code
+COPY main.py .
+
 USER appuser
 
-# Copy only the compiled .jar file from the builder stage
-COPY --from=builder /app/target/*.jar app.jar
-
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8080}"]

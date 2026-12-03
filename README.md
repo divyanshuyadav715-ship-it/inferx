@@ -1,11 +1,10 @@
 # InferX - Scalable AI Serving Engine
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-F2F4F9?style=for-the-badge&logo=spring-boot)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white)
 
 **A high-performance, distributed deep learning inference gateway bridging Systems Engineering and Machine Learning.**
 
@@ -22,7 +21,7 @@
 
 ```mermaid
 graph TD
-    Client((Client)) -->|POST JSON| Gateway[Spring Boot Gateway Layer 7]
+    Client((Client)) -->|POST JSON| Gateway[FastAPI Async Gateway]
     Gateway -->|XADD Push| RedisStream[(Redis Stream: inferx_tasks)]
     
     subgraph PyTorch ML Workers
@@ -49,12 +48,12 @@ graph TD
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/inferx.git
+   git clone https://github.com/divyanshuyadav715-ship-it/inferx.git
    cd inferx
    ```
 
 2. **Start the distributed system via Docker Compose:**
-   The `Makefile` makes this effortless. This will compile the Java Gateway, build the Python images, and spin up Redis and 3 scalable ML workers.
+   The `Makefile` makes this effortless. This will build the FastAPI Gateway and PyTorch Worker images, and spin up Redis and 3 scalable ML workers.
    ```bash
    make build
    make up

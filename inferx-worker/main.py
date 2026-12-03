@@ -27,7 +27,7 @@ GROUP_NAME = "inferx_group"
 CONSUMER_NAME = f"worker-{socket.gethostname()}-{uuid.uuid4().hex[:6]}"
 
 MAX_BATCH_SIZE = 16
-MAX_BATCH_TIME_MS = 50
+MAX_BATCH_TIME_MS = 10
 
 # PyTorch setup
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -64,7 +64,7 @@ async def process_batch(r, stream_entries):
     
     for i, (msg_id, msg_data) in enumerate(messages):
         try:
-            # Parse JSON payload pushed by the Java Gateway
+            # Parse JSON payload pushed by the FastAPI Gateway
             payload = json.loads(msg_data[b'payload'].decode('utf-8'))
             req_id = payload['id']
             
@@ -105,9 +105,10 @@ async def process_batch(r, stream_entries):
                 "confidence": confidences[i].item()
             })
             
-            # HSET: Save to Redis Hash keyed by Request ID
+            # HSET: Save to Redis Hash keyed by Request ID with TTL fallback
             pipeline.hset(f"result:{req_id}", mapping={"data": result_json})
-            # PUBLISH: Notify the Java Gateway that this specific task is done
+            pipeline.expire(f"result:{req_id}", 60)
+            # PUBLISH: Notify the FastAPI Gateway that this specific task is done
             pipeline.publish(f"channel:{req_id}", "done")
             # 3. Fault Tolerance: XACK only upon successful inference
             pipeline.xack(STREAM_NAME, GROUP_NAME, msg_id)
@@ -204,5 +205,5 @@ async def main():
     await asyncio.gather(consumer_task, janitor_task)
 
 if __name__ == "__main__":
-    # Removed FastAPI/uvicorn. Worker now runs purely as an async daemon.
+    # Worker runs purely as an async daemon; FastAPI runs in inferx-gateway.
     asyncio.run(main())

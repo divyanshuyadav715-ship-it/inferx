@@ -1,6 +1,6 @@
 .PHONY: build up down logs load-test
 
-# Builds the multi-stage Docker images for the Gateway and Workers
+# Builds the Docker images for the FastAPI Gateway and Workers
 build:
 	docker-compose build
 
